@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mero Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="vinyl vinyl-right">
+        <div class="vinyl-label"></div>
+    </div>
+
+    <div class="vinyl vinyl-left">
+        <div class="vinyl-label"></div>
+    </div>
+
+
+<div class="player">
+
+    <div class="cover-container">
+        <img id="cover" src="images/image1.jpg" alt="Album Cover">
+    </div>
+
+    <h1 id="song-title">Loading...</h1>
+    <p id="artist">Artist</p>
+
+    <div class="progress-container" id="progress-container">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="time">
+        <span id="current-time">0:00</span>
+        <span id="duration">0:00</span>
+    </div>
+
+    <div class="controls">
+        <button id="previous">⏮</button>
+        <button id="play">▶</button>
+        <button id="next">⏭</button>
+    </div>
+
+    <div class="volume-container">
+        <span>🔊</span>
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="1">
+    </div>
+
+    <div class="extra-controls">
+        <button id="shuffle" class="extra-button" title="Shuffle">🔀</button>
+        <button id="repeat" class="extra-button" title="Repeat">🔁</button>
+    </div>
+
+    <div class="playlist">
+        <h2>Playlist</h2>
+
+        <div class="playlist-tools">
+            <input type="text" id="search" placeholder="Search songs...">
+            <button id="add-song" class="add-button">＋ Add MP3</button>
+            <input type="file" id="file-input" accept="audio/*" multiple hidden>
+        </div>
+
+        <div id="song-list"></div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

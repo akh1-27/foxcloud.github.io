@@ -1,0 +1,481 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #111, #252525);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+.player {
+    width: 380px;
+    max-width: calc(100% - 30px);
+    padding: 25px;
+    border-radius: 20px;
+    background: #181818;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.cover-container {
+    width: 260px;
+    height: 260px;
+    margin: 0 auto 20px;
+}
+
+.cover-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+#song-title {
+    margin: 5px 0;
+    text-align: center;
+    font-size: 24px;
+}
+
+#artist {
+    margin: 0 0 20px;
+    text-align: center;
+    color: #aaa;
+}
+
+.progress-container {
+    height: 6px;
+    background: #444;
+    border-radius: 10px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: white;
+}
+
+.time {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 7px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin: 20px 0;
+}
+
+.controls button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #333;
+    color: white;
+    font-size: 18px;
+}
+
+.controls #play {
+    width: 58px;
+    height: 58px;
+    background: white;
+    color: black;
+    font-size: 22px;
+}
+
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.volume-container input {
+    width: 100%;
+    cursor: pointer;
+}
+
+.extra-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.extra-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #333;
+    color: white;
+    font-size: 17px;
+}
+
+.extra-button.active {
+    background: white;
+    color: black;
+}
+
+.playlist {
+    margin-top: 25px;
+}
+
+.playlist h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.playlist-tools {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.playlist-tools input[type="text"] {
+    min-width: 0;
+    flex: 1;
+    padding: 9px 10px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: #111;
+    color: white;
+    outline: none;
+}
+
+.playlist-tools input[type="text"]:focus {
+    border-color: white;
+}
+
+.add-button {
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: white;
+    color: black;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.song-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: #292929;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.song-item:hover {
+    background: #3a3a3a;
+}
+
+.song-item.playing {
+    background: #444;
+    box-shadow: inset 3px 0 0 white;
+}
+
+.song-item img {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.song-item-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.song-item-info strong,
+.song-item-info span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.song-item-info span {
+    margin-top: 4px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.delete-song {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #3a3a3a;
+    color: #aaa;
+    font-size: 18px;
+}
+
+.delete-song:hover {
+    background: #555;
+    color: white;
+}
+
+.empty {
+    color: #888;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 13px;
+}
+
+@media (max-width: 450px) {
+    .cover-container {
+        width: 230px;
+        height: 230px;
+    }
+
+    .playlist-tools {
+        flex-direction: column;
+    }
+
+    .add-button {
+        width: 100%;
+    }
+}
+
+
+body {
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #6b4f12,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            #8a6a1f,
+            transparent 35%
+        ),
+        #080806;
+}
+.player {
+    background: rgba(25, 22, 15, 0.72);
+
+    backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(212, 175, 55, 0.18);
+}
+.cover-container::before {
+    content: "";
+
+    position: absolute;
+    inset: -15px;
+
+    background:
+        linear-gradient(
+            45deg,
+            #d4af37,
+            #fff5c2
+        );
+
+    filter: blur(30px);
+
+    opacity: 0.4;
+
+    z-index: -1;
+}
+.song-item {
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid transparent;
+
+    transition: all 0.25s ease;
+}
+
+.song-item:hover {
+    transform: translateX(5px);
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border-color: rgba(212, 175, 55, 0.5);
+}
+
+.song-item.playing {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(212, 175, 55, 0.25),
+            rgba(255, 245, 194, 0.08)
+        );
+}
+/* =========================
+   GOLD + WHITE VINYL
+   ========================= */
+
+.vinyl {
+    position: fixed;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    z-index: -1;
+
+    /* Black vinyl with gold grooves */
+    background:
+        repeating-radial-gradient(
+            circle,
+            #080808 0px,
+            #080808 3px,
+            #1c1810 4px,
+            #080808 6px
+        );
+
+    /* Gold glow */
+    box-shadow:
+        0 0 50px rgba(212, 175, 55, 0.35),
+        0 20px 70px rgba(0, 0, 0, 0.8);
+
+    animation: vinylSpin 12s linear infinite;
+}
+
+
+/* Vinyl grooves */
+.vinyl::before {
+    content: "";
+    position: absolute;
+    inset: 25px;
+    border-radius: 50%;
+
+    border: 2px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow:
+        0 0 0 18px rgba(212, 175, 55, 0.05),
+        0 0 0 38px rgba(255, 255, 255, 0.03),
+        0 0 0 58px rgba(212, 175, 55, 0.05),
+        0 0 0 78px rgba(255, 255, 255, 0.03),
+        0 0 0 98px rgba(212, 175, 55, 0.04);
+}
+
+
+/* Gold/white center label */
+.vinyl-label {
+    position: absolute;
+
+    width: 105px;
+    height: 105px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #ffffff 0%,
+            #fff5c2 25%,
+            #d4af37 55%,
+            #8a6414 100%
+        );
+
+    box-shadow:
+        0 0 20px rgba(212, 175, 55, 0.5),
+        inset 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+
+/* Center hole */
+.vinyl-label::after {
+    content: "";
+
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    background: #111;
+
+    border-radius: 50%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    box-shadow:
+        0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+
+/* Top-right vinyl */
+.vinyl-right {
+    top: -90px;
+    right: -90px;
+}
+
+
+/* Middle-left vinyl */
+.vinyl-left {
+    top: 45%;
+    left: -180px;
+}
+
+
+/* Spinning animation */
+@keyframes vinylSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* Keep player above vinyls */
+.player {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Mobile */
+@media (max-width: 700px) {
+
+    .vinyl {
+        width: 250px;
+        height: 250px;
+    }
+
+    .vinyl-right {
+        top: -80px;
+        right: -120px;
+    }
+
+    .vinyl-left {
+        left: -140px;
+        top: 45%;
+    }
+
+    .vinyl-label {
+        width: 70px;
+        height: 70px;
+    }
+}
